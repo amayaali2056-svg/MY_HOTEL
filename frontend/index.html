@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakka Hotel | Admin Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-mark">BH</span>
+      <span><strong>BAKKA HOTEL</strong><small>ADMIN SUITE</small></span>
+    </a>
+    <p class="nav-label">MAIN MENU</p>
+    <nav>
+      <button class="nav-item active" data-section="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-section="rooms"><span>▦</span>Rooms</button>
+      <button class="nav-item" data-section="guests"><span>♙</span>Guests</button>
+      <button class="nav-item" data-section="bookings"><span>▣</span>Bookings</button>
+      <button class="nav-item" data-section="payments"><span>＄</span>Payments</button>
+    </nav>
+    <div class="profile">
+      <span class="avatar">H</span>
+      <span><strong>Hotel Administrator</strong><small>Administrator</small></span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p>BAKKA HOTEL</p>
+        <h2 id="pageTitle">Hotel Command Center</h2>
+      </div>
+      <div class="top-actions">
+        <button class="language">Language: SO</button>
+        <button class="icon-button" aria-label="Notifications">◆</button>
+        <span class="avatar">H</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="hero">
+        <div class="hero-copy">
+          <p>BAKKA HOTEL · ADMIN SUITE</p>
+          <h1>Hotel Command Center</h1>
+          <span>Monitor every arrival, room and payment from one refined workspace.</span>
+          <div class="hero-actions">
+            <button class="button gold">＋ New reservation</button>
+            <button class="button glass">Export report</button>
+          </div>
+        </div>
+        <aside class="dashboard-preview" aria-label="Bakka Hotel dashboard preview">
+          <div class="preview-bar"><span class="preview-mark">BH</span><strong>Bakka Hotel</strong><small>Hotel Command Center</small><div class="preview-user">H</div></div>
+          <div class="preview-body">
+            <div class="preview-menu"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="preview-workspace">
+              <div class="preview-title"><div><small>Overview</small><strong>Today's performance</strong></div><b>＋ New</b></div>
+              <div class="preview-metrics">
+                <div><small>Rooms</small><strong>5</strong></div>
+                <div><small>Revenue</small><strong>$12.6K</strong></div>
+                <div><small>Occupancy</small><strong>84%</strong></div>
+              </div>
+              <div class="preview-chart">
+                <span class="preview-chart-label">Revenue flow</span>
+                <svg viewBox="0 0 300 72" role="img" aria-label="Revenue trend">
+                  <defs><linearGradient id="previewFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb45f" stop-opacity=".34"/><stop offset="1" stop-color="#dcb45f" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 64 C28 54 38 62 58 43 S92 55 112 29 S146 38 164 20 S198 32 218 14 S244 20 260 8 S282 15 300 3 L300 72 L0 72Z" fill="url(#previewFill)"/>
+                  <path d="M0 64 C28 54 38 62 58 43 S92 55 112 29 S146 38 164 20 S198 32 218 14 S244 20 260 8 S282 15 300 3" fill="none" stroke="#dcb45f" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon navy">▦</span><div><small>Total rooms</small><strong id="totalRooms">-</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✦</span><div><small>Available rooms</small><strong id="availableRooms">-</strong></div></article>
+        <article class="stat-card"><span class="stat-icon gold">♙</span><div><small>Occupied rooms</small><strong id="occupiedRooms">-</strong></div></article>
+        <article class="stat-card"><span class="stat-icon purple">＄</span><div><small>Revenue</small><strong id="revenue">USD 0.00</strong></div></article>
+      </div>
+
+      <div class="insights-grid">
+        <article class="panel tab-panel">
+          <div class="tab-head">
+            <div class="tabs"><button class="tab active">Overview</button><button class="tab">Revenue</button><button class="tab">Operations</button><button class="tab">Guests</button></div>
+            <div class="table-tools"><button>↕ Filter</button><button>≡ Sort</button></div>
+          </div>
+          <div class="table-subhead"><span>Today's check-ins</span><button>View all</button></div>
+          <div class="booking-list">
+            <div><span class="guest-avatar">AH</span><p><strong>Ahmed Hassan</strong><small>VIP arrival · Suite 301</small></p><b>12:30 PM</b><em>Arriving</em></div>
+            <div><span class="guest-avatar warm">AA</span><p><strong>Amina Ali</strong><small>Deluxe · Room 102</small></p><b>2:00 PM</b><em>Confirmed</em></div>
+            <div><span class="guest-avatar blue">KM</span><p><strong>Khadra Mohamed</strong><small>Executive · Room 201</small></p><b>4:15 PM</b><em>Confirmed</em></div>
+          </div>
+        </article>
+        <aside class="panel occupancy-panel">
+          <div class="panel-title-row"><div><h3>Occupancy rate</h3><p>Live room status</p></div><button>···</button></div>
+          <div class="ring" style="--value:84"><div><strong>84%</strong><span>Occupied</span></div></div>
+          <div class="legend"><span><i class="occupied-dot"></i>Occupied <b id="ringOccupied">0</b></span><span><i class="available-dot"></i>Available <b id="ringAvailable">4</b></span></div>
+        </aside>
+      </div>
+
+      <div class="section-heading">
+        <div><h3>Recent bookings</h3><p>Latest reservations and guest activity</p></div>
+        <button class="button primary">＋ Create booking</button>
+      </div>
+
+      <section class="panel table-wrap">
+        <table>
+          <thead><tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="bookingsBody"><tr><td colspan="7" class="empty">Loading reservations...</td></tr></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
