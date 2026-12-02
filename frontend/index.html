@@ -10,6 +10,43 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main id="loginScreen" class="login-screen" aria-label="Bakka Hotel login">
+    <section class="login-visual">
+      <div class="login-visual-shade"></div>
+      <div class="login-brand">
+        <span class="brand-mark">BH</span>
+        <span><strong>BAKKA HOTEL</strong><small>ADMIN SUITE</small></span>
+      </div>
+      <div class="login-visual-copy">
+        <span class="login-rule"></span>
+        <p>BAKKA HOTEL</p>
+        <h1>Luxury begins<br>with the <em>details.</em></h1>
+        <div class="login-features"><span>Reservations</span><i></i><span>Guest care</span><i></i><span>Operations</span></div>
+      </div>
+      <div class="login-footer"><span>EST. 2026</span><span>Mogadishu · Somalia</span></div>
+    </section>
+    <section class="login-form-panel">
+      <form id="loginForm" class="login-card" novalidate>
+        <div class="form-brand">
+          <span class="brand-mark">BH</span>
+          <span><strong>BAKKA HOTEL</strong><small>ADMIN SUITE</small></span>
+        </div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <p class="login-muted">Enter your credentials to access the hotel command center.</p>
+        <div id="loginError" class="login-error" role="alert"></div>
+        <label for="loginEmail">Email address</label>
+        <div class="login-input-wrap"><span>@</span><input id="loginEmail" type="email" value="admin@grandhotel.test" autocomplete="username" required></div>
+        <label for="loginPassword">Password</label>
+        <div class="login-input-wrap password-wrap"><span>⌑</span><input id="loginPassword" type="password" value="password" autocomplete="current-password" required><button id="passwordToggle" type="button">Show</button></div>
+        <div class="demo-credentials"><span>Demo credentials</span><div><b>Email</b><code>admin@grandhotel.test</code></div><div><b>Password</b><code>password</code></div></div>
+        <div class="login-options"><label><input type="checkbox" id="rememberLogin"> <span>Remember me</span></label><a href="#">Forgot password?</a></div>
+        <button class="login-submit" type="submit">Sign in <span>→</span></button>
+        <div class="secure-note"><span>◆</span> Secure hotel administration</div>
+      </form>
+    </section>
+  </main>
+  <div id="appShell" hidden>
   <aside class="sidebar">
     <a class="brand" href="#">
       <span class="brand-mark">BH</span>
@@ -23,10 +60,10 @@
       <button class="nav-item" data-section="bookings"><span>▣</span>Bookings</button>
       <button class="nav-item" data-section="payments"><span>＄</span>Payments</button>
     </nav>
-    <div class="profile">
+    <button class="profile" id="logoutButton" type="button" title="Logout">
       <span class="avatar">H</span>
       <span><strong>Hotel Administrator</strong><small>Administrator</small></span>
-    </div>
+    </button>
   </aside>
 
   <main>
@@ -117,6 +154,7 @@
       </section>
     </section>
   </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>

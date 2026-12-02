@@ -7,11 +7,13 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY grand-luxury-hotel/ /var/www/html/
+COPY grand-luxury-hotel/ /var/www/html/grand-luxury-hotel/
+COPY frontend/ /var/www/html/frontend/
+COPY backend/ /var/www/html/backend/
 COPY docker-entrypoint.sh /usr/local/bin/hotel-entrypoint
 
 RUN chmod +x /usr/local/bin/hotel-entrypoint \
-    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf
+    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/frontend|' /etc/apache2/sites-available/000-default.conf
 
 ENV BASE_URL=
 ENV DB_PORT=

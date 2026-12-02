@@ -22,7 +22,7 @@ button,a{font:inherit}
 .nav-item{border:0;background:transparent;color:#9da8bf;border-radius:8px;padding:12px 13px;text-align:left;display:flex;align-items:center;gap:13px;cursor:pointer}
 .nav-item span{width:18px;text-align:center}
 .nav-item.active,.nav-item:hover{background:linear-gradient(90deg,rgba(216,173,84,.23),rgba(216,173,84,.06));color:#f1dda7;box-shadow:inset 3px 0 var(--gold)}
-.profile{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding:19px 4px 0;display:flex;align-items:center;gap:10px}
+.profile{margin-top:auto;border:0;border-top:1px solid rgba(255,255,255,.08);width:100%;background:transparent;color:#fff;padding:19px 4px 0;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
 .profile strong,.profile small{display:block}
 .profile small{color:#8995ad;font-size:11px;margin-top:3px}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1d79a;color:#26324c;font-weight:700}
@@ -98,3 +98,28 @@ td b{color:#25314b}.empty{text-align:center;color:var(--muted);padding:30px}
 .preview-chart{height:89px;margin-top:8px;border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px 9px}.preview-chart-label{font-size:7px;color:#9ba5b7}.preview-chart svg{display:block;width:100%;height:61px}
 @media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.sidebar{width:68px;padding:20px 8px}.brand span:last-child,.nav-label,.nav-item{font-size:0}.nav-item{justify-content:center;padding:13px 5px}.nav-item span{font-size:18px}.profile span:last-child{display:none}main{margin-left:68px;padding:0 13px}.topbar{height:76px}.hero{padding:20px}.hero h1{font-size:21px}.hero-actions{display:none}.stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{padding:12px;gap:8px}.stat-icon{width:34px;height:34px}.stat-card strong{font-size:16px}}
+
+.login-screen{position:fixed;inset:0;margin:0!important;padding:0!important;min-height:100vh!important;display:grid;grid-template-columns:minmax(360px,58%) minmax(340px,42%);background:#fff;z-index:100}
+.login-screen[hidden]{display:none}
+.login-visual{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,rgba(10,17,38,.75),rgba(17,29,59,.28)),radial-gradient(circle at 75% 20%,rgba(216,173,84,.22),transparent 28%),linear-gradient(145deg,#15203d,#0d1328)}
+.login-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 58%,rgba(216,173,84,.08));box-shadow:inset -80px -60px 120px rgba(216,173,84,.06)}
+.login-visual-shade{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px)}
+.login-brand{position:absolute;top:42px;left:56px;display:flex;align-items:center;gap:12px}
+.login-brand strong,.login-brand small{display:block}.login-brand strong{font:700 14px 'Playfair Display',serif}.login-brand small{color:#c7a967;font-size:9px;margin-top:5px;letter-spacing:1.4px}
+.login-visual-copy{position:absolute;left:56px;top:50%;transform:translateY(-43%)}
+.login-rule{display:block;width:42px;height:2px;background:#d7b260;margin-bottom:20px}.login-visual-copy p{color:#d4b969;font-size:10px;letter-spacing:2px;font-weight:700}.login-visual-copy h1{font:700 48px/1.13 'Playfair Display',serif;margin:10px 0 26px}.login-visual-copy em{color:#dabd78}.login-features{display:flex;align-items:center;gap:14px;color:#bcc5d6;font-size:11px}.login-features i{width:3px;height:3px;border-radius:50%;background:#c4a353}
+.login-footer{position:absolute;left:56px;right:56px;bottom:32px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;display:flex;justify-content:space-between;color:#8d97aa;font-size:9px;letter-spacing:1.2px}
+.login-form-panel{display:grid;place-items:center;padding:40px;background:#fff}.login-card{width:min(410px,100%);border:0;box-shadow:none;padding:0}.form-brand{display:none}.eyebrow{color:#b18e43;font-size:9px!important;font-weight:700;letter-spacing:1.8px;margin:0 0 9px!important}.login-card h2{font:700 28px 'Playfair Display',serif;margin:0 0 8px}.login-muted{color:#9aa3b3;font-size:12px;margin:0 0 28px}.login-error{min-height:0;color:#b34e49;font-size:12px}.login-error:not(:empty){margin:-10px 0 12px;padding:10px;border-radius:7px;background:#fff1ef}.login-card label{display:block;color:#4f5970;font-size:11px;font-weight:700;margin:14px 0 7px}.login-input-wrap{height:46px;border:1px solid #dde2ea;border-radius:8px;display:flex;align-items:center;background:#fff}.login-input-wrap>span{width:42px;text-align:center;color:#9da6b7}.login-input-wrap input{height:100%;flex:1;border:0;outline:0;color:#26324b;padding:0 12px 0 0}.password-wrap input{width:0}.password-wrap button{border:0;background:none;color:#a1813e;font-size:10px;font-weight:700;padding:12px;cursor:pointer}.demo-credentials{margin-top:14px;padding:10px 12px;border:1px solid #eee7d4;border-radius:8px;background:#fcfaf4}.demo-credentials>span{display:block;font-size:9px;color:#a38445;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}.demo-credentials div{display:flex;justify-content:space-between;font-size:10px;margin:5px 0}.demo-credentials b{color:#69748a}.demo-credentials code{color:#26324b}.login-options{display:flex!important;justify-content:space-between;align-items:center;margin:16px 0}.login-options label{display:flex!important;align-items:center;gap:6px;margin:0!important;color:#7f8899}.login-options a{color:#9a7a37;font-size:11px;text-decoration:none}.login-submit{width:100%;height:48px;border:0;border-radius:8px;background:linear-gradient(135deg,#1d2d50,#10182f);color:#fff;font-weight:700;cursor:pointer}.login-submit span{float:right;margin-right:5px}.secure-note{text-align:center;color:#a2aabc;font-size:9px;margin-top:18px}.secure-note span{color:#c09a48;margin-right:5px}
+.app-active main:not(.login-screen){margin-left:238px}
+@media(max-width:800px){.login-screen{grid-template-columns:1fr}.login-visual{display:none}.login-form-panel{padding:24px}.form-brand{display:flex!important;align-items:center;gap:11px;margin-bottom:36px}.form-brand strong,.form-brand small{display:block}.form-brand strong{font:700 13px 'Playfair Display',serif}.form-brand small{font-size:8px;color:#b18f43;margin-top:4px}}
+@media(max-height:760px){
+  .login-form-panel{align-items:start;overflow-y:auto;padding-top:20px;padding-bottom:20px}
+  .login-card{margin:auto 0}
+  .login-muted{margin-bottom:16px}
+  .login-card label{margin-top:9px}
+  .login-input-wrap{height:42px}
+  .demo-credentials{margin-top:10px;padding-top:7px;padding-bottom:7px}
+  .login-options{margin:10px 0}
+  .login-submit{height:44px}
+  .secure-note{margin-top:10px}
+}

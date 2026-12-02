@@ -6,8 +6,8 @@ if [ -n "${MYSQLHOST:-}" ] && [ -n "${MYSQLDATABASE:-}" ] && [ -n "${MYSQLUSER:-
     -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$MYSQLDATABASE';" 2>/dev/null || true)
 
   if [ "${TABLE_COUNT:-0}" = "0" ]; then
-    mysql -h "$MYSQLHOST" -P "${MYSQLPORT:-3306}" -u "$MYSQLUSER" -p"$MYSQLPASSWORD" "$MYSQLDATABASE" \
-      < /var/www/html/database/schema.sql
+    sed "s/grand_luxury_hotel/$MYSQLDATABASE/g" /var/www/html/grand-luxury-hotel/database/schema.sql |
+      mysql -h "$MYSQLHOST" -P "${MYSQLPORT:-3306}" -u "$MYSQLUSER" -p"$MYSQLPASSWORD"
   fi
 fi
 

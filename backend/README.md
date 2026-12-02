@@ -7,4 +7,12 @@ PHP/MySQL API for the Bakka Hotel frontend.
 - `api.php?action=overview`
 - `api.php?action=rooms`
 
-The API uses the `grand_luxury_hotel` database and MySQL credentials in `api.php`.
+The API uses these environment variables when available:
+
+- `DB_HOST` or `MYSQLHOST`
+- `DB_PORT` or `MYSQLPORT`
+- `DB_NAME` or `MYSQLDATABASE`
+- `DB_USER` or `MYSQLUSER`
+- `DB_PASS` or `MYSQLPASSWORD`
+
+The default local database is `grand_luxury_hotel`.

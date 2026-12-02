@@ -1,4 +1,72 @@
-const apiUrl = '../bakka-hotel-backend/api.php';
+const apiUrl = '/backend/api.php';
+
+const loginScreen = document.getElementById('loginScreen');
+const appShell = document.getElementById('appShell');
+const loginForm = document.getElementById('loginForm');
+const loginEmail = document.getElementById('loginEmail');
+const loginPassword = document.getElementById('loginPassword');
+const loginError = document.getElementById('loginError');
+const passwordToggle = document.getElementById('passwordToggle');
+const rememberLogin = document.getElementById('rememberLogin');
+const logoutButton = document.getElementById('logoutButton');
+
+function isLoggedIn() {
+  return sessionStorage.getItem('bakkaLoggedIn') === 'true' ||
+    localStorage.getItem('bakkaLoggedIn') === 'true';
+}
+
+function showApp() {
+  loginScreen.hidden = true;
+  appShell.hidden = false;
+  document.body.classList.add('app-active');
+  loadOverview();
+}
+
+function clearLogin() {
+  sessionStorage.removeItem('bakkaLoggedIn');
+  localStorage.removeItem('bakkaLoggedIn');
+  loginScreen.hidden = false;
+  appShell.hidden = true;
+  document.body.classList.remove('app-active');
+}
+
+if (new URLSearchParams(window.location.search).has('logout')) {
+  clearLogin();
+} else if (isLoggedIn()) {
+  showApp();
+}
+
+logoutButton.addEventListener('click', () => {
+  clearLogin();
+  history.replaceState(null, '', window.location.pathname);
+  loginEmail.focus();
+});
+
+passwordToggle.addEventListener('click', () => {
+  const showPassword = loginPassword.type === 'password';
+  loginPassword.type = showPassword ? 'text' : 'password';
+  passwordToggle.textContent = showPassword ? 'Hide' : 'Show';
+  passwordToggle.setAttribute('aria-pressed', String(showPassword));
+});
+
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  loginError.textContent = '';
+
+  const email = loginEmail.value.trim().toLowerCase();
+  if (email === 'admin@grandhotel.test' && loginPassword.value === 'password') {
+    sessionStorage.setItem('bakkaLoggedIn', 'true');
+    if (rememberLogin.checked) {
+      localStorage.setItem('bakkaLoggedIn', 'true');
+    } else {
+      localStorage.removeItem('bakkaLoggedIn');
+    }
+    showApp();
+    return;
+  }
+
+  loginError.textContent = 'Invalid email or password.';
+});
 
 async function loadOverview() {
   try {
@@ -56,4 +124,3 @@ document.querySelectorAll('.nav-item').forEach((item) => {
   });
 });
 
-loadOverview();
