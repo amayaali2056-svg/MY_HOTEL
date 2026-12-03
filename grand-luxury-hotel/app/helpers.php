@@ -11,7 +11,11 @@ function db(): PDO {
     return $pdo;
 }
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
-function url(string $path=''): string { return BASE_URL . ($path ? '/'.ltrim($path,'/') : ''); }
+function url(string $path=''): string {
+    $base = rtrim(BASE_URL, '/');
+    if ($base === '') return $path ? '/'.ltrim($path,'/') : '/';
+    return $base.($path ? '/'.ltrim($path,'/') : '');
+}
 function redirect(string $path): never { header('Location: '.url($path)); exit; }
 function csrf_token(): string {
     if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));

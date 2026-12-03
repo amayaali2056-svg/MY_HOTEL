@@ -13,7 +13,9 @@ COPY backend/ /var/www/html/backend/
 COPY docker-entrypoint.sh /usr/local/bin/hotel-entrypoint
 
 RUN chmod +x /usr/local/bin/hotel-entrypoint \
-    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/frontend|' /etc/apache2/sites-available/000-default.conf
+    && sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/frontend|' /etc/apache2/sites-available/000-default.conf \
+    && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
+    && printf '\nAlias /backend /var/www/html/backend\n<Directory /var/www/html/backend>\n    Require all granted\n</Directory>\n' >> /etc/apache2/apache2.conf
 
 ENV BASE_URL=
 ENV DB_PORT=
